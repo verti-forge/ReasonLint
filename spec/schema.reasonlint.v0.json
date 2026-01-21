@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReasonLintOutputV0",
+  "type": "object",
+  "required": [
+    "claims",
+    "premises",
+    "assumptions",
+    "value_judgments",
+    "evidence_used",
+    "uncertainties",
+    "inference_gaps",
+    "meta"
+  ],
+  "properties": {
+    "claims": { "type": "array", "items": { "type": "string" } },
+    "premises": { "type": "array", "items": { "type": "string" } },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "value_judgments": { "type": "array", "items": { "type": "string" } },
+    "evidence_used": { "type": "array", "items": { "type": "string" } },
+    "uncertainties": { "type": "array", "items": { "type": "string" } },
+    "inference_gaps": { "type": "array", "items": { "type": "string" } },
+    "meta": {
+      "type": "object",
+      "required": ["timestamp", "strict"],
+      "properties": {
+        "model": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "strict": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
