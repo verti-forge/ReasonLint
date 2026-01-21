@@ -3,6 +3,8 @@ import "./App.css";
 import { extractReasoning } from "./lib/extract";
 import type { ReasonLintOutputV0 } from "./lib/types";
 import { TreeView } from "./components/TreeView";
+import { FIXTURES } from "./fixtures/fixtures";
+import type { Fixture } from "./fixtures/fixtures";
 
 const EMPTY_OUTPUT: ReasonLintOutputV0 = {
   claims: [],
@@ -22,10 +24,17 @@ function clampTo10k(s: string) {
 export default function App() {
   const [text, setText] = useState<string>("");
   const [strict, setStrict] = useState<boolean>(false);
+  const [fixtureId, setFixtureId] = useState<string>(FIXTURES[0]?.id ?? "");
   const [error, setError] = useState<string>("");
   const [output, setOutput] = useState<ReasonLintOutputV0 | null>(null);
 
   const charCount = useMemo(() => text.length, [text]);
+
+  function loadFixture(f: Fixture) {
+    setText(f.text);
+    setOutput(null);
+    setError("");
+  }
 
   function onReveal() {
     const trimmed = text.trim();
@@ -64,6 +73,31 @@ export default function App() {
         </div>
 
         <div className="controls">
+          <div className="fixture">
+            <select
+              className="select"
+              value={fixtureId}
+              onChange={(e) => setFixtureId(e.target.value)}
+              aria-label="Select fixture"
+            >
+              {FIXTURES.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+
+            <button
+              className="btn"
+              onClick={() => {
+                const f = FIXTURES.find((x) => x.id === fixtureId) ?? FIXTURES[0];
+                if (f) loadFixture(f);
+              }}
+            >
+              Load
+            </button>
+          </div>
+
           <label className="toggle">
             <input
               type="checkbox"
