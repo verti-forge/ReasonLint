@@ -1,6 +1,27 @@
-# ReasonLint
+
+> ⚠️ **Status: Exploratory / v0**
+>
+> ReasonLint is an early-stage, structure-first tool for exposing the *shape* of reasoning.
+> This repository prioritizes correctness of intent, determinism, and traceability over polish.
+>
+> Expect rough edges. Expect evolution.
+
 
 > This document is canonical. Changes require an explicit receipt.
+
+
+## What this is
+
+ReasonLint takes a piece of text and reveals its internal reasoning structure
+(claims, premises, assumptions, value judgments, evidence references, uncertainties).
+
+It does **not** decide who is right.
+It does **not** persuade.
+It does **not** assign truth or correctness.
+
+It shows structure — nothing more.
+
+## ReasonLint
 
 ## Purpose
 - Become fluent in “intention → artifact” substrate
@@ -16,7 +37,7 @@
   - Write receipt
 
 ## Core promise
-> “I don’t build agents. I build the rails that keep agents honest.”
+> “Building the rails that keep agents honest.”
 
 - Positioning: cartographer of the transition period
 
